@@ -1,6 +1,6 @@
 {
   "name": "soomuk-art-analysis",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "미술품 이미지를 세부 크롭으로 판독해 크롭을 붙인 HTML 판독 노트로 만드는 스킬 (불교미술 중심, 일반 미술 포함)",
   "author": {
     "name": "수묵학술문화연구소 (soomuk)"
