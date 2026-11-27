@@ -17,14 +17,20 @@
 불교미술을 중심으로 만들었지만 일반 미술도 같은 깊이로 봅니다. 지역별 기준(한국·중국·일본·인도·티베트·동남아)을 따로 둡니다.
 
 ---
+
+## 설치하기
+
 ### Claude 채팅에서 설치 (가장 쉬운 방법)
 
 Claude 웹·데스크톱·모바일 앱의 채팅창에 이렇게 입력합니다.
 
 ```
 https://github.com/soomuk/art-analysis 저장소의 soomuk-art-analysis 스킬을 설치해줘
+```
 
-### 가장 쉬운 설치: zip 파일 하나 올리기
+스킬 저장 카드가 뜨면 **저장**을 누르면 됩니다. 카드가 뜨지 않으면 아래 zip 올리기 방법을 쓰세요.
+
+### zip 파일 하나 올리기 (Claude·Gemini·ChatGPT 공통)
 
 Claude·Gemini·ChatGPT 모두 **스킬 zip 파일을 올리는 메뉴**가 있습니다. 세 곳 모두 같은 파일을 씁니다.
 
@@ -40,8 +46,8 @@ Claude·Gemini·ChatGPT 모두 **스킬 zip 파일을 올리는 메뉴**가 있�
 
 **③ 쓰기** → 작품 사진을 올리고 "이 작품 판독 노트 만들어 줘"라고 하면 됩니다. Gemini는 채팅창에 `/soomuk-art-analysis`를 입력해 직접 부를 수도 있습니다.
 
-> **"설치해 줘"라고만 하면 왜 안 되나요?**
-> 웹 채팅의 AI는 사용자 계정의 설정 버튼을 대신 누를 수 없습니다. 그래서 채팅으로 부탁하면 위 ①·② 순서를 안내받게 됩니다. 컴퓨터 안에서 일하는 AI(Claude Code, Gemini CLI, Codex 등)는 아래 명령으로 직접 설치합니다.
+> **Gemini·ChatGPT에서 "설치해 줘"라고만 하면 왜 안 되나요?**
+> 두 곳의 채팅 AI는 사용자 계정의 설정 버튼을 대신 누를 수 없습니다. 그래서 채팅으로 부탁하면 위 ①·② 순서를 안내받게 됩니다. Claude 채팅은 저장 카드를 띄워 주므로 저장만 누르면 됩니다. 컴퓨터 안에서 일하는 AI(Claude Code, Gemini CLI, Codex 등)는 아래 명령으로 직접 설치합니다.
 
 ---
 
@@ -131,4 +137,4 @@ MIT License · Copyright (c) 2026 수묵학술문화연구소 (soomuk). [LICENSE
 
 ### English summary
 
-**soomuk-art-analysis** is an open Agent Skill by the Soomuk Institute (수묵학술문화연구소). The AI reads an artwork image in detail (Buddhist art first, but also paintings, calligraphy, rubbings, sutra manuscripts, sculpture, ceramics, crafts and architecture), tags every observation as *seen / inferred / undecidable*, and writes a self-contained HTML note with each detail crop placed beside its reading. To install it in Claude, Gemini or ChatGPT, download [dist/soomuk-art-analysis.zip](https://github.com/soomuk/art-analysis/raw/main/dist/soomuk-art-analysis.zip) and upload it on the app's Skills page (Claude: Customize → Skills → Upload a skill; Gemini web/Mac: Settings → Skills → Create → Upload; ChatGPT work accounts: Skills → Create → Upload from your computer). Coding agents (Claude Code, Gemini CLI, Codex, etc.) can install it with the commands above. MIT licensed.
+**soomuk-art-analysis** is an open Agent Skill by the Soomuk Institute (수묵학술문화연구소). The AI reads an artwork image in detail (Buddhist art first, but also paintings, calligraphy, rubbings, sutra manuscripts, sculpture, ceramics, crafts and architecture), tags every observation as *seen / inferred / undecidable*, and writes a self-contained HTML note with each detail crop placed beside its reading. In the Claude app, just ask in chat: "Install the soomuk-art-analysis skill from https://github.com/soomuk/art-analysis" and press Save on the card. To install it in Claude, Gemini or ChatGPT by upload, download [dist/soomuk-art-analysis.zip](https://github.com/soomuk/art-analysis/raw/main/dist/soomuk-art-analysis.zip) and upload it on the app's Skills page (Claude: Customize → Skills → Upload a skill; Gemini web/Mac: Settings → Skills → Create → Upload; ChatGPT work accounts: Skills → Create → Upload from your computer). Coding agents (Claude Code, Gemini CLI, Codex, etc.) can install it with the commands above. MIT licensed.
