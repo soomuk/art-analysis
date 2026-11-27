@@ -18,36 +18,30 @@
 
 ---
 
-## 가장 쉬운 설치: AI에게 부탁하기
+## 가장 쉬운 설치: zip 파일 하나 올리기
 
-컴퓨터를 잘 몰라도 됩니다. 쓰시는 AI의 채팅창에 아래 문장을 그대로 붙여 넣으세요.
+Claude·Gemini·ChatGPT 모두 **스킬 zip 파일을 올리는 메뉴**가 있습니다. 세 곳 모두 같은 파일을 씁니다.
 
-```
-https://github.com/soomuk/art-analysis 저장소의 soomuk-art-analysis 스킬을 설치해 줘.
-```
+**① 파일 받기** → [soomuk-art-analysis.zip 바로 내려받기](https://github.com/soomuk/art-analysis/raw/main/dist/soomuk-art-analysis.zip) (압축은 풀지 마세요)
 
-AI가 저장소의 설치 안내를 읽고 알아서 설치하거나, 눌러야 할 버튼을 알려 줍니다. 잘 되는 곳은 이렇습니다.
+**② 쓰시는 AI에서 올리기**
 
-| 쓰는 AI | AI에게 부탁하면 |
+| 쓰는 AI | 누를 곳 |
 |---|---|
-| Claude 앱(웹·데스크톱·모바일) | 스킬 저장 카드가 뜨면 '저장'만 누르면 됩니다. 카드가 안 뜨면 아래 zip 올리기 방법을 따르세요. |
-| Claude Code | 알아서 설치합니다. |
-| Gemini CLI · Antigravity | 알아서 설치합니다. |
-| ChatGPT 데스크톱 앱 · Codex | 알아서 설치합니다. |
-| 웹 ChatGPT · Gemini 웹앱 | 설치할 수 없습니다. 아래 '웹 채팅에서 쓰기'를 보세요. |
+| **Claude** (웹·데스크톱) | 맞춤 설정(Customize) → 스킬(Skills) → **+** → Create skill → **Upload a skill** → zip 선택. 설정 → 기능(Capabilities)에서 코드 실행이 켜져 있어야 합니다. |
+| **Gemini** (gemini.google.com 웹, Mac 앱) | 설정(Settings) → 스킬(Skills) → 만들기(Create) → **업로드(Upload)** → zip 선택. 개인 계정은 만 18세 이상. 폰 앱에서는 올리기가 안 되고, 올린 뒤에는 폰에서도 쓸 수 있습니다. |
+| **ChatGPT** (Business·Enterprise·Edu 등 업무용 계정) | 사이드바의 스킬(Skills) → 만들기(Create) → **컴퓨터에서 업로드(Upload from your computer)** → zip 선택. 스킬 메뉴가 안 보이면 아래 '스킬 메뉴가 없을 때'를 보세요. |
+
+**③ 쓰기** → 작품 사진을 올리고 "이 작품 판독 노트 만들어 줘"라고 하면 됩니다. Gemini는 채팅창에 `/soomuk-art-analysis`를 입력해 직접 부를 수도 있습니다.
+
+> **"설치해 줘"라고만 하면 왜 안 되나요?**
+> 웹 채팅의 AI는 사용자 계정의 설정 버튼을 대신 누를 수 없습니다. 그래서 채팅으로 부탁하면 위 ①·② 순서를 안내받게 됩니다. 컴퓨터 안에서 일하는 AI(Claude Code, Gemini CLI, Codex 등)는 아래 명령으로 직접 설치합니다.
 
 ---
 
-## 직접 설치하기
+## 개발 도구에 설치하기 (명령어)
 
 ### Claude
-
-**Claude 앱 (claude.ai 웹·데스크톱·모바일)**
-
-1. [dist/soomuk-art-analysis.zip](dist/soomuk-art-analysis.zip)을 내려받습니다. 파일을 열고 오른쪽 위 내려받기 버튼을 누르세요. 압축은 풀지 마세요.
-2. Claude에서 **Customize(맞춤 설정) > Skills**로 갑니다.
-3. **+** → **Create skill** → **Upload a skill**을 누르고 zip 파일을 올립니다.
-4. **설정 > Capabilities(기능)**에서 코드 실행(파일 생성·편집)이 켜져 있는지 확인합니다.
 
 **Claude Code**
 
@@ -83,9 +77,12 @@ gemini skills install https://github.com/soomuk/art-analysis.git --path skills/s
 npx skills add soomuk/art-analysis
 ```
 
-### 웹 채팅에서 쓰기 (웹 ChatGPT, Gemini 웹앱 등)
+### 스킬 메뉴가 없을 때 (개인 ChatGPT 요금제 등)
 
-웹 채팅은 스킬 폴더를 설치할 수 없습니다. [SKILL.md](skills/soomuk-art-analysis/SKILL.md)의 내용을 프로젝트 지침이나 맞춤 GPT·Gem의 지침에 붙여 넣어 쓰세요. 다만 크롭을 만드는 스크립트는 돌아가지 않을 수 있습니다. 그러면 세부 크롭 카드 없이 판독만 나옵니다.
+1. [SKILL.md](https://raw.githubusercontent.com/soomuk/art-analysis/main/skills/soomuk-art-analysis/SKILL.md)를 열어 전체를 복사합니다.
+2. ChatGPT **프로젝트 지침**이나 **맞춤 GPT의 지침** 칸에 붙여 넣습니다. 한 번만 쓸 때는 대화 첫 메시지에 붙여 넣고 "아래 지침대로 이 작품을 판독해 줘"라고 해도 됩니다.
+
+이 방법은 스크립트가 함께 들어가지 않습니다. AI가 코드를 실행할 수 있으면 스크립트 기능을 직접 짜서 쓰고, 그렇지 못하면 세부 크롭 카드 대신 위치 좌표로 판독을 적습니다.
 
 ---
 
@@ -102,6 +99,7 @@ npx skills add soomuk/art-analysis
 ## 알아 두실 점
 
 - **분석 품질**: 스킬은 보는 순서와 항목을 정해 줄 뿐입니다. 수인·지물·인장 같은 세부를 얼마나 정확히 읽는지는 쓰는 AI 모델의 시각 능력에 달려 있습니다.
+- **AI마다 다른 점**: Gemini·ChatGPT 앱은 스킬 안의 스크립트가 인터넷에 접속하지 못합니다. 그래서 노트에 넣을 한글·한자 글꼴을 받지 못해 기본 글꼴로 대신 보일 수 있고, 환경에 따라 크롭 카드가 빠질 수 있습니다. 판독 절차와 확실성 표시는 어디서나 같습니다.
 - **추정의 성격**: '추정'과 '통설' 표시가 붙은 내용은 확인이 필요합니다. 노트 끝의 '확인 과제'를 참고하세요.
 - **도판 이용 조건**: 박물관·도록 사진으로 만든 노트를 공개하려면 해당 도판의 이용 조건을 먼저 확인하세요.
 
@@ -127,4 +125,4 @@ MIT License · Copyright (c) 2026 수묵학술문화연구소 (soomuk). [LICENSE
 
 ### English summary
 
-**soomuk-art-analysis** is an open Agent Skill by the Soomuk Institute (수묵학술문화연구소). The AI reads an artwork image in detail (Buddhist art first, but also paintings, calligraphy, rubbings, sutra manuscripts, sculpture, ceramics, crafts and architecture), tags every observation as *seen / inferred / undecidable*, and writes a self-contained HTML note with each detail crop placed beside its reading. To install it, tell your AI assistant: "Install the soomuk-art-analysis skill from https://github.com/soomuk/art-analysis", or follow the manual steps above. MIT licensed.
+**soomuk-art-analysis** is an open Agent Skill by the Soomuk Institute (수묵학술문화연구소). The AI reads an artwork image in detail (Buddhist art first, but also paintings, calligraphy, rubbings, sutra manuscripts, sculpture, ceramics, crafts and architecture), tags every observation as *seen / inferred / undecidable*, and writes a self-contained HTML note with each detail crop placed beside its reading. To install it in Claude, Gemini or ChatGPT, download [dist/soomuk-art-analysis.zip](https://github.com/soomuk/art-analysis/raw/main/dist/soomuk-art-analysis.zip) and upload it on the app's Skills page (Claude: Customize → Skills → Upload a skill; Gemini web/Mac: Settings → Skills → Create → Upload; ChatGPT work accounts: Skills → Create → Upload from your computer). Coding agents (Claude Code, Gemini CLI, Codex, etc.) can install it with the commands above. MIT licensed.

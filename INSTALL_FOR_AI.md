@@ -13,6 +13,7 @@
 3. 설치 뒤 해당 폴더에 `SKILL.md`와 `scripts/iconoscope.py`, `scripts/build_note.py`가 있는지 확인한다.
 4. 마지막에 사용자에게 쓰는 법을 한 줄로 알려 준다. 예: "이미지를 올리고 '이 작품 판독 노트 만들어 줘'라고 하세요."
 5. 아래 어느 방법도 안 되면, 안 되는 이유와 README의 수동 설치 방법을 알려 준다. 사용자의 컴퓨터 설정을 임의로 바꾸지 않는다.
+6. 사용자가 직접 버튼을 눌러야 하는 환경에서는 설치했다고 말하지 않는다. 받을 파일 주소와 누를 메뉴를 순서대로 알려 준다.
 
 ## 환경별 절차
 
@@ -66,9 +67,27 @@ gemini skills install https://github.com/soomuk/art-analysis.git --path skills/s
 
 `npx skills add soomuk/art-analysis`를 쓴다(open agent skills CLI). 설치할 에이전트는 `--agent`로 고른다.
 
-### 파일을 설치할 수 없는 웹 채팅 (웹 ChatGPT, Gemini 앱 등)
+### Gemini 앱 (gemini.google.com 웹, Mac 앱, 모바일)
+
+채팅 안에서 직접 설치할 수 없다. 사용자가 업로드 버튼을 눌러야 한다. "설치할 수 없다"로 끝내지 말고 다음 순서를 그대로 안내한다.
+
+1. `https://github.com/soomuk/art-analysis/raw/main/dist/soomuk-art-analysis.zip`을 내려받는다. 압축은 풀지 않는다.
+2. gemini.google.com(또는 Mac 앱)에서 설정(Settings) → 스킬(Skills) → 만들기(Create) → 업로드(Upload)를 누르고 zip을 고른다. 폰 앱에서는 올릴 수 없으니 컴퓨터에서 한 번 올리라고 알린다.
+3. 올린 뒤에는 어느 채팅에서나 `/soomuk-art-analysis`로 부르거나, 작품 사진과 함께 "판독 노트 만들어 줘"라고 하면 된다.
+
+지금 대화에서 바로 쓰고 싶다고 하면, 이번 대화에서만 `skills/soomuk-art-analysis/SKILL.md`를 읽고 그 절차대로 작업한다.
+
+### ChatGPT (웹·데스크톱·모바일)
+
+채팅 안에서 직접 설치할 수 없다. 다음 순서를 안내한다.
+
+1. 위와 같은 zip을 내려받는다.
+2. 사이드바의 스킬(Skills) → 만들기(Create) → 컴퓨터에서 업로드(Upload from your computer)에서 zip을 올린다. 스킬 메뉴는 Business·Enterprise·Edu 등 업무용 계정에서 제공된다.
+3. 스킬 메뉴가 없으면 `https://raw.githubusercontent.com/soomuk/art-analysis/main/skills/soomuk-art-analysis/SKILL.md`의 내용을 프로젝트 지침이나 맞춤 GPT 지침에 붙여 넣게 안내한다. 이때는 스크립트가 함께 들어가지 않는다고 알린다.
+
+### 그 밖에 파일을 설치할 수 없는 웹 채팅
 
 설치할 수 없다고 정직하게 알린다. 대안은 두 가지다.
 
-1. 이번 대화에서만 SKILL.md를 읽고 그 절차대로 작업한다. 스크립트를 실행할 수 없으면 크롭 대신 위치 설명으로 대신한다.
-2. 프로젝트나 맞춤 GPT·Gem의 지침에 SKILL.md 본문을 붙여 넣는 방법을 안내한다. 이때는 스크립트 기능이 제한된다는 점도 함께 알린다.
+1. 이번 대화에서만 SKILL.md를 읽고 그 절차대로 작업한다. 스크립트를 실행할 수 없으면 크롭 대신 위치 좌표로 대신한다.
+2. 프로젝트나 맞춤 지침 칸에 SKILL.md 본문을 붙여 넣는 방법을 안내한다. 이때는 스크립트 기능이 제한된다는 점도 함께 알린다.
