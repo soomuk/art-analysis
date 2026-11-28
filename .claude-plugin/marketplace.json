@@ -1,8 +1,8 @@
 {
   "name": "soomuk",
-  "description": "수묵학술문화연구소(soomuk)의 공개 Claude 스킬 모음",
+  "description": "한민수(동명대)·진영아(신라대)의 공개 Claude 스킬 모음",
   "owner": {
-    "name": "수묵학술문화연구소 (soomuk)"
+    "name": "한민수(동명대), 진영아(신라대)"
   },
   "plugins": [
     {
