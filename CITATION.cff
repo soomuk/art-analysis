@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "이 스킬을 연구에 썼다면 아래와 같이 밝혀 주십시오. If you use this skill, please cite it as below."
+title: "soomuk-art-analysis: 미술품 이미지 판독 노트 스킬"
+type: software
+authors:
+  - family-names: Han
+    given-names: Minsu
+    affiliation: "Tongmyong University (동명대학교)"
+  - family-names: Jin
+    given-names: Youngah
+    affiliation: "Silla University (신라대학교)"
+version: 1.1.0
+date-released: 2026-11-28
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/soomuk/art-analysis"
+url: "https://github.com/soomuk/art-analysis"
+keywords:
+  - art-history
+  - iconography
+  - buddhist-art
+  - image-analysis
+  - 불교미술
+  - 도상 판독

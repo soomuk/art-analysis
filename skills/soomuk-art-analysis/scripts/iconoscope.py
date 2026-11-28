@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """iconoscope.py — 미술품 이미지 판독 보조 도구 (soomuk-art-analysis)
 
-Copyright (c) 2026 수묵학술문화연구소 (soomuk) · MIT License
+Copyright (c) 2026 한민수(동명대), 진영아(신라대) · CC BY-NC-SA 4.0
 필요: Python 3.8+, Pillow (pip install pillow). OpenCV·numpy는 있으면 더 좋은 보정을 쓴다.
 
 명령:
@@ -9,6 +9,8 @@ Copyright (c) 2026 수묵학술문화연구소 (soomuk) · MIT License
            전체 축소본(10% 눈금 + 격자 이름) · 겹치는 확대 조각 · meta.json
   enhance  IMG OUT --mode relief|rubbing|ink|gold|faded|edge|all
            매체별 보정본 (원본은 건드리지 않음)
+  compare  IMG PAIRS.json OUT [--title 작품명]
+           기준작 비교 장(compare.html): 이 작품과 기준작의 같은 부위를 나란히 놓은 비교 카드
   crop     IMG BOXES.json OUT
            세부 크롭(crops/ID.jpg) + 번호 상자를 그린 전체도(overview_marked.jpg)
   cards    IMG BOXES.json OUT [--title 제목]
@@ -280,6 +282,95 @@ def cmd_cards(a):
     print(f"카드 {len(boxes)}개 → {p} ({os.path.getsize(p)//1024} KB)")
 
 
+COMPARE_CSS = """
+.cmp-lead{border:1px solid #e3c2c2;border-left:5px solid #8a2b2b;border-radius:8px;background:#fbeeee;padding:10px 12px;margin:0 0 14px;color:#4a1a1a}
+.cmp-ref{border:1px solid #d8d2c4;border-radius:8px;background:#fffdf8;padding:12px;margin:0 0 14px}
+.cmp-ref img{width:100%;height:auto;display:block;border-radius:4px;background:#eee}
+.cmp-ref .src,.cmp-pair .src{font-size:.8rem;color:#555;line-height:1.5;margin:.4em 0 0}
+.cmp-pair{border:1px solid #d8d2c4;border-left:6px solid var(--c,#b26a00);border-radius:8px;background:#fffdf8;padding:12px;margin:0 0 14px;scroll-margin-top:12px}
+.cmp-figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 8px}
+.cmp-figs figure{margin:0}
+.cmp-figs img{width:100%;height:auto;display:block;border-radius:4px;background:#eee}
+.cmp-figs figcaption{font-size:.8rem;color:#555;line-height:1.45;margin-top:3px}
+.cmp-noimg{display:flex;align-items:center;justify-content:center;min-height:120px;border:1px dashed #bbb;border-radius:4px;padding:10px;font-size:.85rem;color:#555;text-align:center}
+.cmp-txt p{margin:.2em 0 .5em}
+.cmp-pair .ico-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:0 0 8px}
+.cmp-pair .ico-head b{font-size:1.05rem}
+.cmp-pair .ico-tag{font-size:.8rem;padding:1px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+@media (max-width:560px){.cmp-figs{grid-template-columns:minmax(0,1fr)}}
+"""
+
+
+def cmd_compare(a):
+    """이 작품과 기준작(진품이 확실한 비교 작품)의 같은 부위를 나란히 놓은 비교 장 조각을 만든다.
+
+    PAIRS.json 형식:
+    {"lead": "<p>이 장을 붙인 까닭</p>",
+     "refs": [{"id":"R1","img":"ref/r1.jpg" 또는 null,"title":"기준작 이름·소장처·연대",
+               "source":"출처(기관·도록)","license":"이용 조건","url":"원본 주소"}],
+     "pairs": [{"id":"C1","box":[x0,y0,x1,y1],"ref":"R1","ref_box":[x0,y0,x1,y1] 또는 null,
+                "title":"비교 부위","certainty":"보임|추정|판단 불가","text":"<p>차이와 근거</p>"}]}
+    - img가 null이면(이용 조건상 실을 수 없을 때) 그림 대신 원본 링크를 둔다.
+    - ref_box가 없으면 기준작 전체를 쓴다.
+    """
+    data = json.load(open(a.pairs, encoding="utf-8"))
+    base = os.path.dirname(os.path.abspath(a.pairs))
+    im = load(a.img)
+    refs = {}
+    out = [f"<style>{COMPARE_CSS}</style>"]
+    if data.get("lead"):
+        out.append(f'<div class="cmp-lead">{data["lead"]}</div>')
+
+    def src_line(r):
+        bits = [html.escape(r.get("source", "출처 미상"))]
+        if r.get("license"):
+            bits.append("이용 조건: " + html.escape(r["license"]))
+        if r.get("url"):
+            bits.append(f'<a href="{html.escape(r["url"], quote=True)}">원본 보기</a>')
+        return " · ".join(bits)
+
+    for r in data.get("refs", []):
+        rim = None
+        if r.get("img"):
+            p = r["img"] if os.path.isabs(r["img"]) else os.path.join(base, r["img"])
+            if os.path.exists(p):
+                rim = load(p)
+            else:
+                print(f"주의: 기준작 그림 없음 {p} — 링크만 둔다.")
+        refs[r["id"]] = (r, rim)
+        fig = (f'<img src="{data_uri(rim, a.max)}" alt="{html.escape(r.get("title", r["id"]))}">' if rim
+               else '<div class="cmp-noimg">이용 조건 때문에 기준작 사진을 싣지 않았습니다. 아래 원본 링크에서 보십시오.</div>')
+        out.append(f'<div class="cmp-ref" id="cmp-{html.escape(r["id"])}"><b>기준작 {html.escape(r["id"])}. '
+                   f'{html.escape(r.get("title", ""))}</b>{fig}<p class="src">{src_line(r)}</p></div>')
+
+    for c in data.get("pairs", []):
+        cert = c.get("certainty", "추정")
+        col = CERT_COLOR.get(cert, "#335")
+        mine = crop_one(im, c["box"], a.pad)
+        r, rim = refs.get(c.get("ref"), ({"id": c.get("ref", "?")}, None))
+        if rim is not None:
+            rc = crop_one(rim, c["ref_box"], a.pad) if c.get("ref_box") else rim
+            ref_fig = (f'<figure><img src="{data_uri(rc, a.crop_max)}" alt="기준작 부분">'
+                       f'<figcaption>기준작 {html.escape(r["id"])} · {html.escape(r.get("source", ""))}</figcaption></figure>')
+        else:
+            link = f' <a href="{html.escape(r["url"], quote=True)}">원본 보기</a>' if r.get("url") else ""
+            ref_fig = f'<figure><div class="cmp-noimg"><span>기준작 {html.escape(r["id"])} 사진 생략.{link}</span></div></figure>'
+        text = c.get("text", "")
+        if text and not text.lstrip().startswith("<"):
+            text = "".join(f"<p>{html.escape(t)}</p>" for t in text.split("\n") if t.strip())
+        out.append(
+            f'<section class="cmp-pair" id="cmp-{html.escape(c["id"])}" style="--c:{col}">'
+            f'<div class="ico-head"><b>{html.escape(c["id"])}. {html.escape(c.get("title", ""))}</b>'
+            f'<span class="ico-tag" style="background:{col}">{html.escape(cert)}</span></div>'
+            f'<div class="cmp-figs"><figure><img src="{data_uri(mine, a.crop_max)}" alt="이 작품 부분">'
+            f'<figcaption>이 작품 · {html.escape(a.title)}</figcaption></figure>{ref_fig}</div>'
+            f'<div class="cmp-txt">{text}</div></section>')
+    os.makedirs(a.out, exist_ok=True)
+    p = os.path.join(a.out, "compare.html")
+    open(p, "w", encoding="utf-8").write("\n".join(out))
+    print(f"비교 카드 {len(data.get('pairs', []))}개, 기준작 {len(refs)}점 → {p} ({os.path.getsize(p)//1024} KB)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -293,6 +384,10 @@ def main():
         p.add_argument("--pad", type=float, default=0.06); p.add_argument("--max", type=int, default=1400)
         p.add_argument("--crop-max", dest="crop_max", type=int, default=900)
         p.add_argument("--title", default="작품"); p.set_defaults(fn=fn)
+    p = sp.add_parser("compare"); p.add_argument("img"); p.add_argument("pairs"); p.add_argument("out")
+    p.add_argument("--pad", type=float, default=0.04); p.add_argument("--max", type=int, default=1200)
+    p.add_argument("--crop-max", dest="crop_max", type=int, default=700)
+    p.add_argument("--title", default="작품"); p.set_defaults(fn=cmd_compare)
     a = ap.parse_args()
     a.fn(a)
 
